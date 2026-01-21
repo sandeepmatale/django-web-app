@@ -1,0 +1,18 @@
+{% extends './base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    {% if user.is_authenticated %}
+        <h2>Books List</h2>
+        <ul>
+            {% for book in books %}
+                <li>{{ book.title }} by {{ book.author }} | 
+                    <a href="{% url 'edit_book' book.pk %}">Edit</a> | 
+                    <a href="{% url 'delete_book' book.pk %}">Delete</a>
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{% url 'add_book' %}">Add New Book</a>
+    {% endif %}
+{% endblock %}
